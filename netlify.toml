@@ -1,0 +1,8 @@
+# Netlify builds the site from the frontend folder. Response headers are in frontend/static/_headers.
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "build"
+
+[build.environment]
+  NODE_VERSION = "22.22.0"

@@ -14,7 +14,7 @@ On 2026-12-24 the owner chose construction, industrial and school holiday work a
 | Contact details | Response number from the vehicle. Office number, email and address from the company's current website, oakshield.co.za, read on 2026-12-24 | Live. WhatsApp stays hidden until its number is confirmed. |
 | Vision and values | About section, from the company's current website | Owner to approve with the rest of the wording |
 | Ownership, B-BBEE, PSiRA | `proof` in JSON, empty | Hidden until the owner supplies the numbers. OS04 on the vehicle is a unit number. |
-| Client names | `clients` in JSON, homepage and industry pages | The owner allowed all names on 2026-12-24. Logos and durations stay omitted. |
+| Client names | `clients` in JSON, homepage and industry pages | The owner allowed all names on 2026-12-24. Durations stay omitted. The [logos](../frontend/src/lib/brand/clients) are kept but not shown. |
 | Vehicle photographs | Front in “Look for the shield”, side on industry pages and the homepage response card, rear on `/services` | Supplied by the owner on 2026-12-24. Cropped so that no number plate or house number shows. |
 | “10 Years” | Former footer | Removed; operating history is unverified |
 | Homepage and service photographs | Unsplash, free licence, downloaded on 2026-12-24: [Table Mountain](https://unsplash.com/photos/OoW1DMDCV1Y) by Janan, [guard on patrol](https://unsplash.com/photos/_D6rTxw4HAI) by Krzysztof Hepner, [event guard](https://unsplash.com/photos/YQ9aFeawqeo) by Avesta, [keypad](https://unsplash.com/photos/eNxYF6cexYU) by rc.xyz NFT gallery | Chosen by the owner on 2026-12-24. They replace the AI-generated pictures and do not show Oakshield's own staff or equipment. The event photo is cropped so that no bystander's face shows. |
@@ -24,7 +24,7 @@ On 2026-12-24 the owner chose construction, industrial and school holiday work a
 
 ## Brand and imagery
 
-The [Figma cover](https://www.figma.com/design/uQupCDD9Ct2cFMsvqD9SiM/Oakshield-Security?node-id=2323-1187) and the vehicle livery inform the look. The [shield and lettering](../frontend/src/lib/brand) are vector drawings: the tree is traced from the owner's logo file, and the letters are redrawn from the vehicle photographs. Replace them if the original vector artwork is available. Inter is used for all text. Goldman is no longer loaded. The local [fonts and licences](../frontend/static/fonts) come from Fontsource Goldman 5.3.1 and Inter Variable 5.2.8.
+The [Figma cover](https://www.figma.com/design/uQupCDD9Ct2cFMsvqD9SiM/Oakshield-Security?node-id=2323-1187) and the vehicle livery inform the look. The [shield and lettering](../frontend/src/lib/brand) are vector drawings: the tree is traced from the owner's logo file, and the letters are redrawn from the vehicle photographs. Replace them if the original vector artwork is available. Inter is used for all text. The local [fonts and licences](../frontend/static/fonts) come from Fontsource Inter Variable 5.2.8.
 
 Edit `hero.title` and `hero.accent` together for the white and gold lines of the headline. Keep `company.tagline` in sync for the footer and social metadata. Regenerate the sharing image with `npm run generate:social-card` from `frontend/` after changing these fields or the region.
 

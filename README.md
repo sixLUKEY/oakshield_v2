@@ -25,4 +25,4 @@ Use Node 22.22.0, pinned in `.nvmrc` (`nvm use` from the repository root if usin
 
 **Scoped work:** “Implement [issue or outcome]. Read AGENTS.md and the relevant source. State the applicable skills, acceptance criteria, files affected, and validation plan before editing. Preserve unrelated changes and report checks and remaining limitations.”
 
-Repeat the scoped-work preflight when orientation becomes implementation. Check, lint, build and browser tests pass locally. Hosting, the owner's final approval and a first CI run on GitHub remain open. See the plan and release handoff for evidence.
+Repeat the scoped-work preflight when orientation becomes implementation. Check, lint, build and browser tests pass locally. The site is ready for a [Netlify preview](docs/release-readiness.md#preview-on-netlify). Hosting and the owner's final approval remain open. See the plan and release handoff for evidence.

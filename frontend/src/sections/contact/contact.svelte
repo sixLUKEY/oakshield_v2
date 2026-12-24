@@ -1,9 +1,18 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { Phone, Siren, Mail, MapPin, ArrowRight } from 'lucide-svelte';
 	import { site, services, contactIsReady, emailHref, enquiryHref } from '$lib/content';
+
+	// Pages are built in advance, so the address can only be read in the browser.
+	let mounted = $state(false);
+	onMount(() => {
+		mounted = true;
+	});
 	const selectedService = $derived(
-		services.find((service) => service.id === page.url.searchParams.get('service'))
+		mounted
+			? services.find((service) => service.id === page.url.searchParams.get('service'))
+			: undefined
 	);
 </script>
 

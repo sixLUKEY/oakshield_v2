@@ -1,6 +1,8 @@
 import { site } from '$lib/content';
 import { productionOrigin, releaseIssues } from '$lib/content/readiness.js';
 
+export const prerender = true;
+
 export function GET() {
 	const ready = releaseIssues(site).length === 0;
 	const origin = productionOrigin(site.release.productionUrl);

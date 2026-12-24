@@ -1,6 +1,9 @@
 import { site, publicRoutes } from '$lib/content';
 import { productionOrigin, releaseIssues } from '$lib/content/readiness.js';
 
+/** A draft has no sitemap, so there is nothing to build until the release checks pass. */
+export const prerender = releaseIssues(site).length === 0;
+
 export function GET() {
 	if (releaseIssues(site).length)
 		return new Response('Sitemap is unavailable for this draft.', { status: 404 });

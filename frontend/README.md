@@ -6,4 +6,4 @@ Use Node 22.22.0 from the root `.nvmrc`. From this directory, run `npm ci`, then
 
 If another project uses port 4173, run `E2E_PORT=4199 npm run test:e2e`.
 
-Edit [site.json](src/lib/content/site.json) for all text, contact details, clients and industries. `npm run check:release` lists what still blocks a launch. No hosting target is selected; a local build/preview is not a deployed website.
+Edit [site.json](src/lib/content/site.json) for all text, contact details, clients and industries. `npm run check:release` lists what still blocks a launch. `npm run build` writes static files to `build/`, ready for a [Netlify preview](../docs/release-readiness.md#preview-on-netlify).
