@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { ArrowRight, ArrowUpRight } from 'lucide-svelte';
 	import { services } from '$lib/content';
-	import { serviceImages } from '$lib/images/services';
+	import { cardImages } from '$lib/images/services';
 </script>
 
 <section class="section" id="services" aria-labelledby="services-heading">
@@ -19,7 +19,7 @@
 			{#each services as service}
 				<a class="service-card" href={`/services#${service.id}`}>
 					<img
-						{...serviceImages[service.id]}
+						{...cardImages[service.id]}
 						sizes="(max-width: 620px) 100vw, 50vw"
 						width="764"
 						height="508"

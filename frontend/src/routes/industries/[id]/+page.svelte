@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { ArrowRight, Phone } from 'lucide-svelte';
 	import { site, services, industries, contactIsReady } from '$lib/content';
-	import front from '$lib/images/vehicle-front.webp';
-	import frontSmall from '$lib/images/vehicle-front-480.webp';
+	import side from '$lib/images/vehicle-side.webp';
+	import sideSmall from '$lib/images/vehicle-side-480.webp';
 
 	let { data } = $props();
 	const industry = $derived(data.industry);
@@ -36,12 +36,12 @@
 			</div>
 		</div>
 		<img
-			src={front}
-			srcset={`${frontSmall} 480w, ${front} 900w`}
+			src={side}
+			srcset={`${sideSmall} 480w, ${side} 960w`}
 			sizes="(max-width: 900px) 100vw, 45vw"
-			width="900"
-			height="600"
-			alt="Bonnet of an Oakshield vehicle with the oak tree shield and gold stripes"
+			width="960"
+			height="700"
+			alt="Side of an Oakshield vehicle with the oak tree shield, a black and gold stripe and unit number OS04"
 		/>
 	</div>
 </section>
@@ -147,7 +147,7 @@
 		height: 100%;
 		min-height: 380px;
 		object-fit: cover;
-		object-position: 55% center;
+		object-position: 0 60%;
 		clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%);
 	}
 	.risks {

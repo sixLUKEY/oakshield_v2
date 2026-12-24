@@ -169,20 +169,6 @@ p {
 .dark-section .eyebrow::before {
 	background: currentColor;
 }
-/* The diagonal band on the doors: black, edged with a gold line on both sides. */
-.livery {
-	--band: 118deg;
-	background-image: linear-gradient(
-		var(--band),
-		transparent 0 58%,
-		var(--ink) 58% 58.6%,
-		var(--gold) 58.6% 59.5%,
-		var(--ink) 59.5% 78%,
-		var(--gold) 78% 78.9%,
-		var(--ink) 78.9% 79.5%,
-		transparent 79.5%
-	);
-}
 .skip-link {
 	position: fixed;
 	top: 12px;

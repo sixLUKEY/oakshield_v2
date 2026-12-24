@@ -15,9 +15,9 @@ On 2026-12-24 the owner chose construction, industrial and school holiday work a
 | Vision and values | About section, from the company's current website | Owner to approve with the rest of the wording |
 | Ownership, B-BBEE, PSiRA | `proof` in JSON, empty | Hidden until the owner supplies the numbers. OS04 on the vehicle is a unit number. |
 | Client names | `clients` in JSON, homepage and industry pages | The owner allowed all names on 2026-12-24. Logos and durations stay omitted. |
-| Vehicle photographs | Homepage and industry pages | Supplied by the owner on 2026-12-24. Cropped so that no number plate or house number shows. |
+| Vehicle photographs | Front in “Look for the shield”, side on industry pages and the homepage response card, rear on `/services` | Supplied by the owner on 2026-12-24. Cropped so that no number plate or house number shows. |
 | “10 Years” | Former footer | Removed; operating history is unverified |
-| Hero and service illustrations | AI-generated Cape Town panorama and mobile crop, guarding, event, alarm and monitoring scenes | Confirm the uniform, branding and scenes are appropriate before publication. These are illustrative and do not document actual staff, jobs or equipment. |
+| Hero and service illustrations | AI-generated Cape Town panorama and mobile crop, guarding, event and alarm scenes | Confirm the uniform, branding and scenes are appropriate before publication. These are illustrative and do not document actual staff, jobs or equipment. |
 | Gatehouse and cameras | [Gatehouse reference](https://www.figma.com/design/uQupCDD9Ct2cFMsvqD9SiM/Oakshield-Security?node-id=2323-1146) for About, cameras from [V2](https://www.figma.com/design/uQupCDD9Ct2cFMsvqD9SiM/Oakshield-Security?node-id=2323-771) for CCTV | Confirm rights and permission for public use. The petrol station reference is excluded. |
 | Social profiles | Former footer links | Omitted until current official profiles are confirmed |
 | Page titles/descriptions | JSON `seo` | Draft metadata; confirm regional wording before publication |

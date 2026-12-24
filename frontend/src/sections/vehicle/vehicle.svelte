@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { Check } from 'lucide-svelte';
 	import { site } from '$lib/content';
-	import side from '$lib/images/vehicle-side.webp';
-	import sideSmall from '$lib/images/vehicle-side-480.webp';
+	import front from '$lib/images/vehicle-front.webp';
+	import frontSmall from '$lib/images/vehicle-front-480.webp';
 </script>
 
-<section class="vehicle livery" aria-labelledby="vehicle-heading">
+<section class="vehicle" aria-labelledby="vehicle-heading">
 	<div class="container">
 		<div class="copy">
 			<span class="eyebrow">{site.vehicle.eyebrow}</span>
@@ -18,19 +18,26 @@
 			</ul>
 		</div>
 		<img
-			src={side}
-			srcset={`${sideSmall} 480w, ${side} 960w`}
+			src={front}
+			srcset={`${frontSmall} 480w, ${front} 900w`}
 			sizes="(max-width: 800px) 100vw, 50vw"
-			width="960"
-			height="700"
+			width="900"
+			height="600"
 			loading="lazy"
-			alt="White Oakshield vehicle with a black and gold stripe, the oak tree shield and unit number OS04"
+			alt="Bonnet of an Oakshield vehicle with the oak tree shield, gold stripes and the company name"
 		/>
 	</div>
 </section>
 
 <style>
+	/* A faint echo of the stripe on the doors. It shows only above and below the photo. */
 	.vehicle {
+		background: linear-gradient(
+			118deg,
+			var(--paper) 64%,
+			#f0dfbd 64% 64.4%,
+			var(--paper-deep) 64.4%
+		);
 		overflow: hidden;
 		border-block: 1px solid var(--line);
 	}
@@ -68,11 +75,11 @@
 	img {
 		width: 100%;
 		height: auto;
-		border: 6px solid var(--paper);
+		border-bottom: 5px solid var(--gold);
 	}
 	@media (max-width: 800px) {
 		.vehicle {
-			background-image: none;
+			background: var(--paper);
 		}
 		.container {
 			grid-template-columns: 1fr;
@@ -84,7 +91,6 @@
 			width: 100vw;
 			max-width: none;
 			margin-inline: calc(50% - 50vw);
-			border: 0;
 		}
 	}
 </style>

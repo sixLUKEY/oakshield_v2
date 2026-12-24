@@ -139,6 +139,36 @@ test('drones are not offered, and old drone links still work', async ({ page }) 
 	await expect(page.locator('.service-context')).toHaveCount(0);
 });
 
+test('client names move, pause, and stay readable without movement', async ({ page }) => {
+	await page.goto('/');
+	const track = page.locator('.clients .track');
+	const position = () => track.evaluate((element) => element.getBoundingClientRect().x);
+	const start = await position();
+	await expect.poll(position).toBeLessThan(start);
+	await page.getByRole('button', { name: 'Pause client names' }).press('Enter');
+	await expect(page.getByRole('button', { name: 'Move client names' })).toBeFocused();
+	await expect
+		.poll(() => track.evaluate((element) => getComputedStyle(element).animationPlayState))
+		.toBe('paused');
+	// The browser finishes the frame in progress before it stops.
+	await page.waitForTimeout(200);
+	const stopped = await position();
+	await page.waitForTimeout(200);
+	expect(await position()).toBe(stopped);
+	await expect(page.locator('.clients').getByRole('listitem')).toHaveCount(
+		content.clients.names.length
+	);
+
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.setViewportSize({ width: 320, height: 800 });
+	await expect(page.locator('.clients button')).toBeHidden();
+	for (const item of await page.locator('.clients').getByRole('listitem').all()) {
+		const box = (await item.boundingBox())!;
+		expect(box.x).toBeGreaterThanOrEqual(0);
+		expect(box.x + box.width).toBeLessThanOrEqual(320);
+	}
+});
+
 test('contact links use the confirmed numbers and never claim delivery', async ({ page }) => {
 	const { contact } = content;
 	await page.goto('/#contact');

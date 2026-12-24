@@ -1,13 +1,30 @@
 <script lang="ts">
+	import { Pause, Play } from 'lucide-svelte';
 	import { site } from '$lib/content';
+
+	let paused = $state(false);
 </script>
 
 <section class="clients dark-section" aria-labelledby="clients-heading">
-	<div class="container">
+	<div class="container top">
 		<h2 id="clients-heading">{site.clients.title}</h2>
-		<ul>
-			{#each site.clients.names as name}<li>{name}</li>{/each}
-		</ul>
+		<button type="button" onclick={() => (paused = !paused)}>
+			{#if paused}<Play size={16} aria-hidden="true" />{:else}<Pause
+					size={16}
+					aria-hidden="true"
+				/>{/if}
+			<span class="sr-only">{paused ? 'Move client names' : 'Pause client names'}</span>
+		</button>
+	</div>
+	<div class="window">
+		<div class="track" class:paused>
+			<!-- The copies fill the space behind the first list, so that the loop has no gap. -->
+			{#each [0, 1, 2, 3] as copy}
+				<ul aria-hidden={copy > 0 ? 'true' : undefined}>
+					{#each site.clients.names as name}<li>{name}</li>{/each}
+				</ul>
+			{/each}
+		</div>
 	</div>
 </section>
 
@@ -15,13 +32,13 @@
 	.clients {
 		background: var(--black);
 		border-top: 1px solid #ffffff1f;
-		padding-block: 28px;
+		padding-block: 22px 30px;
 	}
-	.container {
-		display: grid;
-		grid-template-columns: auto 1fr;
-		gap: 16px 48px;
-		align-items: baseline;
+	.top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
 	}
 	h2 {
 		font-size: 0.95rem;
@@ -29,25 +46,87 @@
 		line-height: 1.5;
 		color: var(--gold);
 	}
+	button {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		margin-right: -14px;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--on-dark);
+		cursor: pointer;
+	}
+	button:hover {
+		color: var(--gold);
+	}
+	.window {
+		overflow: hidden;
+		margin-top: 6px;
+		mask-image: linear-gradient(90deg, transparent, #000 8% 92%, transparent);
+	}
+	.track {
+		display: flex;
+		width: max-content;
+		animation: slide 45s linear infinite;
+	}
+	.track.paused,
+	.window:hover .track {
+		animation-play-state: paused;
+	}
 	ul {
 		display: flex;
-		flex-wrap: wrap;
-		gap: 8px 32px;
+		flex: none;
 		list-style: none;
 		margin: 0;
 		padding: 0;
 	}
 	li {
-		font-size: 0.95rem;
-		font-weight: 550;
-		line-height: 1.5;
+		display: flex;
+		align-items: center;
+		font-size: clamp(1.25rem, 2vw, 1.7rem);
+		font-weight: 650;
+		letter-spacing: -0.03em;
+		line-height: 1.4;
+		white-space: nowrap;
 	}
-	@media (max-width: 800px) {
-		.container {
-			grid-template-columns: 1fr;
+	li::after {
+		content: '';
+		width: 7px;
+		height: 7px;
+		margin-inline: clamp(24px, 3vw, 44px);
+		background: var(--gold);
+		transform: rotate(45deg);
+	}
+	/* Four equal lists: moving by one of them lands on an identical picture. */
+	@keyframes slide {
+		to {
+			transform: translateX(-25%);
+		}
+	}
+	/* Without movement the names simply wrap, so all of them can be read. */
+	@media (prefers-reduced-motion: reduce) {
+		button,
+		ul[aria-hidden] {
+			display: none;
+		}
+		.window {
+			mask-image: none;
+			width: min(86%, 1240px);
+			margin: 12px auto 0;
+		}
+		.track {
+			width: auto;
+			animation: none;
 		}
 		ul {
-			gap: 6px 24px;
+			flex: 1;
+			flex-wrap: wrap;
+			gap: 4px 32px;
+		}
+		li::after {
+			display: none;
 		}
 	}
 </style>

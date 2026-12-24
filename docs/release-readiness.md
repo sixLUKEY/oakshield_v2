@@ -5,7 +5,7 @@ The site is complete locally and waits for the owner. `adapter-auto` remains unt
 ## What still blocks the launch
 
 - The owner approves the wording, then sets `release.contentApproved` to true.
-- The owner confirms the rights to the pictures, then sets `release.imageRightsConfirmed` to true. The hero, guard, event, alarm and monitoring pictures are illustrations.
+- The owner confirms the rights to the pictures, then sets `release.imageRightsConfirmed` to true. The hero, guard, event and alarm pictures are AI-generated and are to be replaced with real photographs.
 - A host is chosen, with its adapter and a way back. `https://oakshield.co.za` is set as the address. It currently serves the company's older website, so keep a copy of that before switching.
 - The PSiRA registration number is missing. It does not block the release check, but buyers look for it.
 
@@ -26,7 +26,7 @@ npm run check:release
 
 The browser suite builds before testing and serves the production output on port 4173. It covers every route at 320, 375, 768 and 1440px; keyboard menu/Escape/focus return; the skip link; home anchors; service context; contact links; the site-visit request, including a refused clipboard and no scripts; missing-page recovery; reduced motion; 200% text enlargement; and axe WCAG A/AA checks at 375/1440px with mobile menus open and closed. Desktop and narrow full-page images are saved in ignored `frontend/test-results/` for visual review.
 
-Check, lint, build and 60 browser tests pass on 2026-12-24. The automated accessibility scans reported zero violations. Desktop and narrow screenshots were inspected for layout, text wrapping, image crops and contact presentation. These checks are not a full accessibility audit or a physical-device test; browser coverage currently uses Chromium only. GitHub-hosted CI has not run because this work has not been pushed.
+Check, lint, build and 61 browser tests pass on 2026-12-24. The automated accessibility scans reported zero violations. Desktop and narrow screenshots were inspected for layout, text wrapping, image crops and contact presentation. These checks are not a full accessibility audit or a physical-device test; browser coverage currently uses Chromium only. GitHub-hosted CI has not run because this work has not been pushed.
 
 `npm run check:release` exits 1 until both approvals above are given. With them switched on in a local trial, the check passed and robots, sitemap and business details for search engines appeared.
 
