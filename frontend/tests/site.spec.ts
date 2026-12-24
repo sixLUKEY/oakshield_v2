@@ -32,11 +32,14 @@ for (const width of widths) {
 			expect(imageDimensions).toBe(true);
 			await expect(page.locator('a button, button a')).toHaveCount(0);
 			await page.getByRole('contentinfo').scrollIntoViewIfNeeded();
-			expect(
-				await page
-					.getByRole('contentinfo')
-					.evaluate((element) => getComputedStyle(element).position)
-			).toBe('static');
+			// The footer, with the shield on its edge, never covers the page.
+			const gap = await page.evaluate(() => {
+				const footer = document.querySelector('.site-footer')!;
+				const shield = footer.clientTop + parseFloat(getComputedStyle(footer, '::before').top);
+				const main = document.querySelector('main')!.getBoundingClientRect();
+				return footer.getBoundingClientRect().top + shield - main.bottom;
+			});
+			expect(gap).toBeGreaterThanOrEqual(-1);
 			expect(errors).toEqual([]);
 		});
 	}
