@@ -267,13 +267,23 @@ p {
 	display: none;
 }
 .site-footer {
-	/* The black and white warning strip on the rear bumper. */
-	background:
-		repeating-linear-gradient(45deg, var(--paper) 0 18px, var(--black) 18px 36px) top / 100% 12px
-			no-repeat,
-		var(--black);
+	position: relative;
+	margin-top: 40px;
+	border-top: 5px solid var(--gold);
+	background: var(--black);
 	color: var(--paper);
-	padding: 72px 0 24px;
+	padding: 76px 0 24px;
+}
+/* The shield sits on the gold line, in place of the one in the footer logo. */
+.site-footer::before {
+	content: '';
+	position: absolute;
+	top: -42px;
+	left: 50%;
+	width: 72px;
+	height: 80px;
+	transform: translateX(-50%);
+	background: url('$lib/brand/shield.svg') center / contain no-repeat;
 }
 .footer-top {
 	display: flex;

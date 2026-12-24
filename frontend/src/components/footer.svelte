@@ -7,7 +7,7 @@
 	<div class="container">
 		<div class="footer-top">
 			<div>
-				<Brand />
+				<Brand lettersOnly />
 				<p>{site.company.tagline}<br />{site.company.region}</p>
 			</div>
 			<nav class="footer-links" aria-label="Footer navigation">

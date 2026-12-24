@@ -32,11 +32,14 @@ for (const width of widths) {
 			expect(imageDimensions).toBe(true);
 			await expect(page.locator('a button, button a')).toHaveCount(0);
 			await page.getByRole('contentinfo').scrollIntoViewIfNeeded();
-			expect(
-				await page
-					.getByRole('contentinfo')
-					.evaluate((element) => getComputedStyle(element).position)
-			).toBe('static');
+			// The footer, with the shield on its edge, never covers the page.
+			const gap = await page.evaluate(() => {
+				const footer = document.querySelector('.site-footer')!;
+				const shield = footer.clientTop + parseFloat(getComputedStyle(footer, '::before').top);
+				const main = document.querySelector('main')!.getBoundingClientRect();
+				return footer.getBoundingClientRect().top + shield - main.bottom;
+			});
+			expect(gap).toBeGreaterThanOrEqual(-1);
 			expect(errors).toEqual([]);
 		});
 	}
@@ -167,6 +170,51 @@ test('client names move, pause, and stay readable without movement', async ({ pa
 		expect(box.x).toBeGreaterThanOrEqual(0);
 		expect(box.x + box.width).toBeLessThanOrEqual(320);
 	}
+});
+
+test('the menu highlights the section on screen', async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto('/');
+	const nav = page.getByRole('navigation', { name: 'Main navigation' });
+	const current = nav.locator('[aria-current]');
+	await expect(current).toHaveText('Home');
+	const sections = { industries: 'Industries', services: 'Services', about: 'About' };
+	const scrollTo = (id: string) =>
+		page.evaluate((id) => {
+			const top = document.getElementById(id)!.getBoundingClientRect().top + window.scrollY;
+			window.scrollTo({ top: top - 100, behavior: 'instant' });
+		}, id);
+	for (const [id, name] of Object.entries(sections)) {
+		await scrollTo(id);
+		await expect(current).toHaveText(name);
+	}
+	await page.evaluate(() =>
+		window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' })
+	);
+	await expect(current).toHaveText('Contact');
+	await scrollTo('industries');
+	await expect(current).toHaveText('Industries');
+
+	await nav.getByRole('link', { name: 'About', exact: true }).click();
+	await expect(current).toHaveText('About');
+	await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+	await expect(current).toHaveText('Home');
+
+	await page.goto('/industries/schools');
+	await expect(current).toHaveText('Industries');
+	await page.goto('/services');
+	await expect(current).toHaveText('Services');
+
+	await page.setViewportSize({ width: 375, height: 812 });
+	await page.goto('/');
+	await scrollTo('about');
+	const position = await page.evaluate(() => window.scrollY);
+	// A locator click scrolls the page to centre the sticky button, so click where a visitor would.
+	const toggle = (await page.getByRole('button', { name: 'Open menu' }).boundingBox())!;
+	await page.mouse.click(toggle.x + toggle.width / 2, toggle.y + toggle.height / 2);
+	await expect(page.getByRole('button', { name: 'Close menu' })).toBeVisible();
+	await expect(current.filter({ visible: true })).toHaveText('About');
+	expect(await page.evaluate(() => window.scrollY)).toBe(position);
 });
 
 test('contact links use the confirmed numbers and never claim delivery', async ({ page }) => {
