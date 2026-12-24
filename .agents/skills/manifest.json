@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "adopted_on": "2026-10-30",
+  "skills": [
+    {
+      "name": "github-issue-maintenance",
+      "version": "0.2.0",
+      "source": "sixLUKEY/sanctuary",
+      "source_path": "skills/github-issue-maintenance",
+      "source_revision": "a036c980f9662e80e0cf2f9122ca04b632b4d87d",
+      "adapted": false,
+      "files_sha256": {
+        "SKILL.md": "59a1c6800bcaaeedcd6597f10e5ccf64cbc85dddf68221368ea7706f7727d398",
+        "agents/openai.yaml": "22b7648b046c2e9c2d99de5d8587eff86d6dcffc359b63aed706cc5536312e56",
+        "references/issue-lifecycle.md": "a6f4c4a9ac3bfed1ea0d62ac7cb8f4274a311a870e3a5956150f479b7026fbfd"
+      },
+      "notes": "Runtime files only; service records and changelogs excluded. No source-machine paths or behavior changes."
+    },
+    {
+      "name": "codebase-improvement-planning",
+      "version": "0.1.1",
+      "source": "sixLUKEY/sanctuary",
+      "source_path": "skills/codebase-improvement-planning",
+      "source_revision": "a036c980f9662e80e0cf2f9122ca04b632b4d87d",
+      "adapted": false,
+      "files_sha256": {
+        "SKILL.md": "7c5207f471475acdac06bc26fc77b50dbb3af46d85c5f84d8266fc89840bdde7",
+        "agents/openai.yaml": "b3ff43acd1b98c3e4bc5c4d77f1b279966f934e615ca60a3d5d6891eef0e5c3b",
+        "references/github-issues.md": "e4ab5fabf6d4729ff864213e9121475ccf70361bce29f1783ae506b34cb594ad"
+      },
+      "notes": "Runtime files only; service records and changelogs excluded. No source-machine paths or behavior changes."
+    },
+    {
+      "name": "maintain-documentation",
+      "version": null,
+      "source": "sixLUKEY/sanctuary",
+      "source_path": "skills/maintain-documentation",
+      "source_revision": "a036c980f9662e80e0cf2f9122ca04b632b4d87d",
+      "adapted": false,
+      "files_sha256": {
+        "SKILL.md": "8289b25a5f6a518b10633c0bd2ae87e4a312f60451c757833dd4bee2947f903d",
+        "agents/openai.yaml": "d080fe4e0084115e90acb2b02a42988ec844bb8653fab1c4c65f0f3052a7f707"
+      },
+      "notes": "Runtime files only; service records and changelogs excluded. No source-machine paths or behavior changes."
+    },
+    {
+      "name": "efficient-figma-use",
+      "version": "0.1.0",
+      "source": "sixLUKEY/sanctuary",
+      "source_path": "skills/efficient-figma-use",
+      "source_revision": "sha256:7153406f35bf4c9876f0ba7812ebaa1743c4029e3a089b407dd861ed7571b874",
+      "adapted": false,
+      "notes": "Runtime files only.",
+      "files_sha256": {
+        "SKILL.md": "fb9a889103ecca212855845d8ea1cf2960a7fc80b8c738b8c5960354adbcc966"
+      }
+    },
+    {
+      "name": "testing-effort",
+      "version": "0.1.0",
+      "source": "sixLUKEY/sanctuary-studio",
+      "source_path": "src/lib/server/skills/testing.ts",
+      "source_revision": "sha256:9c377f5b9180ef4cbbca23c376bf26742da9eb92f1827a4f876e1cdf42160249",
+      "adapted": false,
+      "notes": "Runtime files only.",
+      "files_sha256": {
+        "SKILL.md": "2bd96f27e073aef0185d136575a00de722f6d459c4c983108eae612a0de94edc"
+      }
+    }
+  ],
+  "decisions": {
+    "codebase-onboarding": "Used for this engagement; not installed because repeated service assessment is not an everyday contribution task.",
+    "adopt-repository-skills": "Used to select portable runtime packages; not installed as a daily workflow.",
+    "architecture-analysis": "Deferred: the two-route application is adequately mapped in the contributor guide.",
+    "maintain-project-changelog": "Deferred: no established release/changelog process; avoid adding a duplicate activity log.",
+    "track-capability-performance": "Deferred: Sanctuary performance history is outside this target repository engagement."
+  },
+  "validation": {
+    "local_links": "Passed: all relative Markdown links resolve; skill frontmatter and copied runtime hashes match the recorded source revision.",
+    "fresh_session_discovery": "Not tested",
+    "behavioral_trial": "Not performed",
+    "routing_review": "Direct skill requests, investigation/planning, scoped implementation, and documentation-update tasks have explicit routes in AGENTS.md. Orientation-to-task preflight is documented; this is structural review, not a runtime trial."
+  }
+}

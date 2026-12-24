@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codebase Improvement Planning"
+  short_description: "Turn verified code findings into actionable issues"
+  default_prompt: "Use $codebase-improvement-planning to analyse this repository and prepare a concise, evidence-backed improvement backlog."

@@ -1,0 +1,253 @@
+{
+	"company": {
+		"name": "Oakshield Security",
+		"legalName": "Oakshield Security (Pty) Ltd",
+		"tagline": "Total Peace of Mind",
+		"region": "Cape Town, Atlantis & the West Coast"
+	},
+	"hero": {
+		"eyebrow": "Construction, industrial and school sites",
+		"title": "Total peace",
+		"accent": "of mind.",
+		"description": "Guarding, access control and response for construction sites, industrial premises and schools in Cape Town, Atlantis and the West Coast.",
+		"primaryAction": "Request a site visit",
+		"secondaryAction": "Call"
+	},
+	"services": [
+		{
+			"id": "commercial-industrial-security",
+			"title": "Guarding and access control",
+			"description": "Guards for your gate, yard or building, day and night. We look at the site with you first, then agree on the posts, patrols and rules for people and vehicles.",
+			"bullets": [
+				"Manned guarding",
+				"Building and gate access control",
+				"24-hour patrols",
+				"Risk assessments"
+			],
+			"icon": "building"
+		},
+		{
+			"id": "event-security",
+			"title": "Event security",
+			"description": "Security planning and on-site teams for sports events, public meetings and functions, with crowd management, entry screening and liaison with organisers.",
+			"bullets": ["Crowd management", "Entry screening", "Liaison with organisers"],
+			"icon": "event"
+		},
+		{
+			"id": "alarm-installation",
+			"title": "Alarm systems",
+			"description": "Alarm installation and maintenance, including wired and wireless systems and integrations suited to your premises.",
+			"bullets": ["Wired and wireless", "System integration", "Maintenance"],
+			"icon": "alarm"
+		},
+		{
+			"id": "cctv-surveillance",
+			"title": "CCTV and surveillance",
+			"description": "CCTV systems with remote viewing, recording and analytics options to help you keep an eye on your property.",
+			"bullets": ["PTZ cameras", "Recording options", "Analytics"],
+			"icon": "camera"
+		},
+		{
+			"id": "monitoring-response",
+			"title": "Monitoring and response",
+			"description": "A marked 24/7 response vehicle, with incident reporting for your premises. Talk to us about the monitoring your site needs.",
+			"bullets": ["24/7 response vehicle", "Monitoring options", "Incident reporting"],
+			"icon": "monitoring"
+		}
+	],
+	"about": {
+		"eyebrow": "About Oakshield",
+		"title": "Local knowledge. Personal service.",
+		"description": "Oakshield Security is a South African company in Mamre, serving Cape Town, Atlantis and the West Coast. We treat clients and employees with respect, dignity and understanding.",
+		"steps": [
+			{
+				"title": "Tell us about the site",
+				"description": "Answer five short questions or call us. You do not need to know which service you need."
+			},
+			{
+				"title": "We visit and look",
+				"description": "We walk the site with you, look at the gates, boundaries and hours, and talk about what worries you."
+			},
+			{
+				"title": "You get a clear plan",
+				"description": "We set out the posts, shifts and equipment we suggest. You decide what happens next."
+			}
+		],
+		"stepsTitle": "How it starts"
+	},
+	"values": {
+		"vision": "To provide total peace of mind to our clients.",
+		"names": ["Honesty", "Excellence", "Integrity", "Trustworthiness", "Accountability"]
+	},
+	"contact": {
+		"status": "live",
+		"heading": "Talk to us about your site.",
+		"description": "Call at any hour when you need a response. For quotes and questions, call the office or send an email.",
+		"phone": "083 345 5000",
+		"phoneE164": "+27833455000",
+		"officePhone": "021 576 0027",
+		"officePhoneE164": "+27215760027",
+		"whatsappE164": "",
+		"email": "security@oakshield.co.za",
+		"address": "58 Main Road, Mamre, 7347",
+		"unavailableMessage": "Our contact details are being updated. Please check back soon."
+	},
+	"seo": {
+		"homeTitle": "Oakshield Security | Site security in Cape Town, Atlantis & the West Coast",
+		"homeDescription": "Guarding, access control, cameras and a 24/7 response vehicle for construction, industrial and school sites in Cape Town, Atlantis and the West Coast.",
+		"servicesTitle": "Security services | Oakshield Security",
+		"servicesDescription": "Guarding and access control, event security, alarm systems, CCTV, and monitoring and response from Oakshield Security.",
+		"siteVisitTitle": "Request a site visit | Oakshield Security",
+		"siteVisitDescription": "Answer five short questions about your site, then send them to Oakshield Security by email or read them out on a call.",
+		"privacyTitle": "Privacy | Oakshield Security",
+		"privacyDescription": "What this website does, and does not do, with your details."
+	},
+	"release": {
+		"productionUrl": "https://oakshield.co.za",
+		"contentApproved": false,
+		"imageRightsConfirmed": false
+	},
+	"industries": [
+		{
+			"id": "construction",
+			"name": "Construction sites",
+			"title": "Security for construction sites",
+			"summary": "Gate control, night and weekend guarding, and cover while the site is closed.",
+			"description": "Materials, plant and tools sit in the open, and the people on site change every week. We help you control who comes in, what goes out, and what happens after hours.",
+			"seoDescription": "Construction site security in Cape Town, Atlantis and the West Coast: gate control, night and weekend guarding, patrols and cameras.",
+			"risks": [
+				{
+					"title": "Theft after hours",
+					"description": "Copper, cable, fuel, tools and plant are most exposed at night, on weekends and during shutdowns."
+				},
+				{
+					"title": "An open gate",
+					"description": "Subcontractors, deliveries and visitors all use the same entrance. Without a record, nobody knows who was there."
+				},
+				{
+					"title": "A site that keeps changing",
+					"description": "Fences, stores and blind spots move as the work moves, so last month’s guard posts may be wrong today."
+				}
+			],
+			"services": ["commercial-industrial-security", "cctv-surveillance", "monitoring-response"],
+			"clients": ["Asla Construction", "WCB Construction", "Actophambili Roads"],
+			"questions": [
+				{
+					"q": "Can you guard only nights, weekends or the builders’ holiday?",
+					"a": "Tell us the hours you have in mind. We agree on the posts and shifts with you before any work starts."
+				},
+				{
+					"q": "What should be ready for the site visit?",
+					"a": "The address, working hours, planned start date, and where materials and plant are stored. A site plan helps if you have one."
+				},
+				{
+					"q": "What does it cost?",
+					"a": "It depends on the hours, the number of posts and the equipment. We quote after we have seen the site."
+				}
+			]
+		},
+		{
+			"id": "industrial",
+			"name": "Industrial and business sites",
+			"title": "Security for industrial and business sites",
+			"summary": "Access control, patrols, cameras and response for yards, plants and fuel stations.",
+			"description": "Your operation has to keep moving while people, vehicles and stock pass through all day. We plan security around your shifts and gates.",
+			"seoDescription": "Industrial and business security in Atlantis, Cape Town and the West Coast: access control, patrols, CCTV, alarms and response.",
+			"risks": [
+				{
+					"title": "Stock and vehicles on the move",
+					"description": "Loading times and shift changes are busy, and losses are easy to miss."
+				},
+				{
+					"title": "Long, quiet boundaries",
+					"description": "The back fence of a yard gets less attention than the front gate."
+				},
+				{
+					"title": "People working alone",
+					"description": "Night staff and fuel station teams need to know who to call, and what happens next."
+				}
+			],
+			"services": [
+				"commercial-industrial-security",
+				"cctv-surveillance",
+				"alarm-installation",
+				"monitoring-response"
+			],
+			"clients": ["Shell Garage Atlantis", "Lesedi Nuclear Services", "Siyavuya Power Projects"],
+			"questions": [
+				{
+					"q": "Can guards and cameras work together?",
+					"a": "Yes. We look at what guards should do and what cameras can cover, so that you do not pay for the same thing twice."
+				},
+				{
+					"q": "What should be ready for the site visit?",
+					"a": "The address, your shifts, the gates in use, any existing alarm or cameras, and recent incidents you want to prevent."
+				},
+				{
+					"q": "What does it cost?",
+					"a": "It depends on the hours, the number of posts and the equipment. We quote after we have seen the site."
+				}
+			]
+		},
+		{
+			"id": "schools",
+			"name": "Schools in the holidays",
+			"title": "School security during the holidays",
+			"summary": "Guarding and patrols for school premises while learners and staff are away.",
+			"description": "A school that is busy all term stands empty for weeks. We help you protect classrooms, equipment and grounds until everyone is back.",
+			"seoDescription": "School holiday security in Cape Town, Atlantis and the West Coast: guarding, patrols and access control for school premises.",
+			"risks": [
+				{
+					"title": "Empty buildings",
+					"description": "Computers, copper and kitchens attract attention when nobody is there to notice."
+				},
+				{
+					"title": "Vandalism",
+					"description": "Damage found on the first day of term costs teaching time as well as money."
+				},
+				{
+					"title": "Holiday visitors",
+					"description": "Contractors, sports clubs and caretakers still need access, and someone needs to know who came in."
+				}
+			],
+			"services": ["commercial-industrial-security", "alarm-installation", "monitoring-response"],
+			"clients": ["WCED Safe Schools"],
+			"questions": [
+				{
+					"q": "When should we arrange holiday security?",
+					"a": "Before the term ends, so that there is time to visit the school and agree on the posts and keys."
+				},
+				{
+					"q": "What should be ready for the site visit?",
+					"a": "The address, the closing and opening dates, who holds keys, and any work or events planned for the holiday."
+				},
+				{
+					"q": "What does it cost?",
+					"a": "It depends on the hours, the number of posts and the length of the holiday. We quote after we have seen the school."
+				}
+			]
+		}
+	],
+	"clients": {
+		"title": "Who we have worked with",
+		"names": [
+			"Shell Garage Atlantis",
+			"Asla Construction",
+			"WCED Safe Schools",
+			"WCB Construction",
+			"Lesedi Nuclear Services",
+			"Siyavuya Power Projects",
+			"Actophambili Roads"
+		]
+	},
+	"vehicle": {
+		"eyebrow": "On the road",
+		"title": "Look for the shield.",
+		"description": "This is one of our own vehicles. The black and gold livery, the shield and the unit number tell you and your neighbours who is on site.",
+		"facts": ["24/7 response vehicle", "Tactical unit", "Marked with a unit number"]
+	},
+	"proof": {
+		"psiraNumber": "",
+		"bbbeeLevel": ""
+	}
+}
