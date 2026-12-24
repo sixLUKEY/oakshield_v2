@@ -1,38 +1,9 @@
-# sv
+# Oakshield frontend
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+The SvelteKit website of Oakshield Security. Start with the [repository README](../README.md), [contributor guide](../docs/onboarding.md) and [release handoff](../docs/release-readiness.md).
 
-## Creating a project
+Use Node 22.22.0 from the root `.nvmrc`. From this directory, run `npm ci`, then `npm run dev -- --host 127.0.0.1`. Check/lint/build and the Chromium smoke/a11y suite pass; install Chromium with `npx playwright install chromium`, then run `npm run test:e2e`.
 
-If you're seeing this, you've probably already done this step. Congrats!
+If another project uses port 4173, run `E2E_PORT=4199 npm run test:e2e`.
 
-```bash
-# create a new project in the current directory
-npx sv create
-
-# create a new project in my-app
-npx sv create my-app
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```bash
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```bash
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+Edit [site.json](src/lib/content/site.json) for all text, contact details, clients and industries. `npm run check:release` lists what still blocks a launch. No hosting target is selected; a local build/preview is not a deployed website.

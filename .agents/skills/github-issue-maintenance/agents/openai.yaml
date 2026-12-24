@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub Issue Maintenance"
+  short_description: "Scope and maintain issue-driven delivery"
+  default_prompt: "Use $github-issue-maintenance to scope this request before implementation and maintain its issue, commits, criteria, and progress evidence."

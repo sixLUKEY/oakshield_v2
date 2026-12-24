@@ -1,23 +1,33 @@
 <script lang="ts">
-	import facebook from '$lib/icons/footer/facebook.svg';
-	import insta from '$lib/icons/footer/insta.svg';
-	import linkedin from '$lib/icons/footer/linkedin.svg';
+	import Brand from './brand.svelte';
+	import { site, industries, contactIsReady, emailHref } from '$lib/content';
 </script>
 
-<footer class="bg-[#45360F] w-screen fixed bottom-0 left-0 py-2 z-50">
-	<div class="flex gap-4 items-center mx-auto w-fit">
-		<div class="text-onSurfaceLight w-fit font-bold">10 Years of Oakshield Security</div>
-		<div class="h-2 w-[2px] bg-onSurfaceLight rounded-full"></div>
-		<div class="footer-icons flex gap-3">
-			<a href="https://www.facebook.com/oakshield7" target="_blank">
-				<img src={facebook} alt="Facebook logo" />
-			</a>
-			<a href="https://www.instagram.com/oakshield_securityptyltd/" target="_blank">
-				<img src={insta} alt="Instagram logo" />
-			</a>
-			<a href="https://www.linkedin.com/company/oakshieldsecurity-pty-ltd/" target="_blank">
-				<img src={linkedin} alt="LinkedIn logo" />
-			</a>
+<footer class="site-footer">
+	<div class="container">
+		<div class="footer-top">
+			<div>
+				<Brand />
+				<p>{site.company.tagline}<br />{site.company.region}</p>
+			</div>
+			<nav class="footer-links" aria-label="Footer navigation">
+				<a href="/services">Services</a>
+				{#each industries as industry}<a href={`/industries/${industry.id}`}>{industry.name}</a
+					>{/each}
+				<a href="/#about">About Oakshield</a><a href="/#contact">Contact</a><a href="/privacy"
+					>Privacy</a
+				>
+			</nav>
+		</div>
+		<div class="footer-bottom">
+			<span
+				>{site.company.legalName}{#if site.proof.psiraNumber}
+					· PSiRA {site.proof.psiraNumber}{/if}</span
+			>
+			{#if contactIsReady()}<a href={emailHref()}>{site.contact.email}</a>{:else}<span
+					>Contact details coming soon</span
+				>{/if}
+			<a href="#main-content">Back to top ↑</a>
 		</div>
 	</div>
 </footer>

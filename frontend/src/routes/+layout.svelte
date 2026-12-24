@@ -1,32 +1,114 @@
 <script lang="ts">
 	import '../app.css';
-	import logo from '$lib/logo.png';
+	import { page } from '$app/state';
+	import { afterNavigate } from '$app/navigation';
+	import { Menu, X } from 'lucide-svelte';
+	import Brand from '../components/brand.svelte';
+	import ContactBar from '../components/contact-bar.svelte';
 	import Footer from '../components/footer.svelte';
+	import { site, publicRoutes } from '$lib/content';
+	import { productionOrigin, releaseIssues } from '$lib/content/readiness.js';
 
 	let { children } = $props();
 
-	let routes: { name: string; path: string }[] = [
-		{ name: 'Home', path: '/' },
+	let menuOpen = $state(false);
+	let menuButton: HTMLButtonElement;
+	const origin = productionOrigin(site.release.productionUrl);
+	const releaseReady = releaseIssues(site).length === 0;
+	const routes = [
 		{ name: 'Services', path: '/services' },
+		{ name: 'Industries', path: '/#industries' },
 		{ name: 'About', path: '/#about' },
 		{ name: 'Contact', path: '/#contact' }
 	];
+	const business = JSON.stringify({
+		'@context': 'https://schema.org',
+		'@type': 'LocalBusiness',
+		name: site.company.name,
+		legalName: site.company.legalName,
+		slogan: site.company.tagline,
+		url: origin,
+		image: `${origin}/social-card.png`,
+		telephone: site.contact.phoneE164,
+		email: site.contact.email,
+		address: site.contact.address,
+		areaServed: site.company.region
+	}).replaceAll('<', '\\u003c');
+
+	function closeMenu(returnFocus = false) {
+		menuOpen = false;
+		if (returnFocus) menuButton?.focus();
+	}
+
+	function handleKeydown(event: KeyboardEvent) {
+		if (event.key === 'Escape' && menuOpen) closeMenu(true);
+	}
+
+	afterNavigate(() => closeMenu());
 </script>
 
-<nav
-	class="flex justify-between font-carlito text-xl text-onSurfaceLight py-5 items-center sticky top-0 bg-surface z-50"
->
-	<div class="flex">
-		<img class="h-16" src={logo} alt="Oakshield Security logo" />
-	</div>
-	<ul class="flex gap-3">
-		{#each routes as route}
-			<li class="hover:text-onSurfacePrimary transition">
-				<a href={route.path}>{route.name}</a>
-			</li>
-		{/each}
-	</ul>
-</nav>
+<svelte:head>
+	<meta property="og:site_name" content={site.company.name} />
+	<meta property="og:locale" content="en_ZA" />
+	<meta name="robots" content={releaseReady ? 'index, follow' : 'noindex, nofollow'} />
+	<meta name="twitter:card" content="summary_large_image" />
+	{#if origin && publicRoutes.includes(page.url.pathname)}
+		<link rel="canonical" href={`${origin}${page.url.pathname}`} />
+		<meta property="og:url" content={`${origin}${page.url.pathname}`} />
+		<meta property="og:image" content={`${origin}/social-card.png`} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={`${site.company.name}: ${site.company.tagline}`} />
+	{/if}
+	{#if releaseReady && page.url.pathname === '/'}
+		{@html `<script type="application/ld+json">${business}<` + '/script>'}
+	{/if}
+</svelte:head>
 
+<svelte:window onkeydown={handleKeydown} onresize={() => closeMenu()} />
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+	<div class="container header-inner">
+		<Brand />
+		<button
+			class="menu-toggle"
+			bind:this={menuButton}
+			type="button"
+			aria-expanded={menuOpen}
+			aria-controls="primary-navigation"
+			onclick={() => (menuOpen = !menuOpen)}
+		>
+			{#if menuOpen}<X size={22} aria-hidden="true" />{:else}<Menu
+					size={22}
+					aria-hidden="true"
+				/>{/if}
+			<span>{menuOpen ? 'Close menu' : 'Open menu'}</span>
+		</button>
+		<nav id="primary-navigation" aria-label="Main navigation" class:menu-open={menuOpen}>
+			<a
+				class="home-link"
+				href="/"
+				aria-current={page.url.pathname === '/' && !page.url.hash ? 'page' : undefined}>Home</a
+			>
+			{#each routes as route}
+				<a
+					href={route.path}
+					aria-current={page.url.pathname + page.url.hash === route.path
+						? 'location'
+						: page.url.pathname === route.path
+							? 'page'
+							: undefined}
+					onclick={() => closeMenu()}>{route.name}</a
+				>
+			{/each}
+			<a class="button button-gold header-cta" href="/site-visit" onclick={() => closeMenu()}>
+				Request a site visit
+			</a>
+		</nav>
+	</div>
+</header>
+
+<main id="main-content" tabindex="-1">{@render children()}</main>
 <Footer />
-{@render children()}
+{#if page.url.pathname !== '/site-visit'}<ContactBar />{/if}

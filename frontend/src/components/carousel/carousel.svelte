@@ -22,7 +22,7 @@
 		<Carousel.Content>
 			{#each projects as project (project.index)}
 				<Carousel.Item>
-					<img class="max-w-32 max-h-20" src={project.src} alt={project.alt}>
+					<img class="max-w-32 max-h-20" src={project.src} alt={project.alt} />
 					<h4 class="text-xl font-semibold">{project.name}</h4>
 					<p class="text-onSurfacePrimary">{project.duration}</p>
 				</Carousel.Item>

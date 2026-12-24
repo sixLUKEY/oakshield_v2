@@ -26,17 +26,21 @@
 	aria-label="arrow-next"
 >
 	<svg width="34" height="18" viewBox="0 0 34 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-		<path class="transition opacity-60" d="M34 9L19 0.339746V17.6603L34 9ZM20.5 7.5L0 7.5V10.5L20.5 10.5V7.5Z" fill="#F1BB27" />
+		<path
+			class="transition opacity-60"
+			d="M34 9L19 0.339746V17.6603L34 9ZM20.5 7.5L0 7.5V10.5L20.5 10.5V7.5Z"
+			fill="#F1BB27"
+		/>
 	</svg>
 </button>
 
 <style lang="scss">
-button:hover svg path {
-  opacity: 100%; /* Dimmed color */
-}
+	button:hover svg path {
+		opacity: 100%; /* Dimmed color */
+	}
 
-button:disabled svg path {
-  fill: #7D7D7D !important; /* Dimmed color */
-  opacity: 60% !important;
-}
+	button:disabled svg path {
+		fill: #7d7d7d !important; /* Dimmed color */
+		opacity: 60% !important;
+	}
 </style>
