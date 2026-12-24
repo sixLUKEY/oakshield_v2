@@ -1,8 +1,9 @@
 <script lang="ts">
 	import { Check } from 'lucide-svelte';
 	import { site } from '$lib/content';
-	import front from '$lib/images/vehicle-front.webp';
-	import frontSmall from '$lib/images/vehicle-front-480.webp';
+	import photo from '$lib/images/vehicle-landscape.webp';
+	import photoMedium from '$lib/images/vehicle-landscape-960.webp';
+	import photoSmall from '$lib/images/vehicle-landscape-640.webp';
 </script>
 
 <section class="livery dark-section" aria-labelledby="vehicle-heading">
@@ -18,13 +19,13 @@
 			</ul>
 		</div>
 		<img
-			src={front}
-			srcset={`${frontSmall} 480w, ${front} 900w`}
+			src={photo}
+			srcset={`${photoSmall} 640w, ${photoMedium} 960w, ${photo} 1280w`}
 			sizes="(max-width: 900px) 100vw, 50vw"
-			width="900"
-			height="600"
+			width="1280"
+			height="960"
 			loading="lazy"
-			alt="Bonnet of an Oakshield vehicle with the oak tree shield, gold stripes and the company name"
+			alt="Oakshield response vehicle with the oak tree shield, company name and response number on its side"
 		/>
 	</div>
 </section>
@@ -54,10 +55,19 @@
 		color: var(--gold);
 		flex-shrink: 0;
 	}
-	/* A taller photo and a flatter edge keep the whole shield in view. */
+	/* The shield is at the left of this photo, so the photo stands left and slants on the right. */
+	@media (min-width: 901px) {
+		.livery img {
+			order: -1;
+			margin-left: calc((min(86vw, 1240px) - 100vw) / 2);
+			object-position: 0 75%;
+			clip-path: polygon(0 0, 100% 0, 80% 100%, 0 100%);
+		}
+	}
 	@media (max-width: 900px) {
 		.livery img {
 			aspect-ratio: 1.4;
+			object-position: 0 70%;
 			clip-path: polygon(0 0, 100% 0, 100% 91%, 0 100%);
 		}
 	}

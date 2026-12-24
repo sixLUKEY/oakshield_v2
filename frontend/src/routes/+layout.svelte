@@ -16,11 +16,13 @@
 	const origin = productionOrigin(site.release.productionUrl);
 	const releaseReady = releaseIssues(site).length === 0;
 	const routes = [
-		{ name: 'Services', path: '/services' },
-		{ name: 'Industries', path: '/#industries' },
-		{ name: 'About', path: '/#about' },
-		{ name: 'Contact', path: '/#contact' }
+		{ name: 'Services', path: '/services', section: 'services' },
+		{ name: 'Industries', path: '/#industries', section: 'industries' },
+		{ name: 'About', path: '/#about', section: 'about' },
+		{ name: 'Contact', path: '/#contact', section: 'contact' }
 	];
+	/** The homepage section being read. Empty at the top of the page and on other pages. */
+	let section = $state('');
 	const business = JSON.stringify({
 		'@context': 'https://schema.org',
 		'@type': 'LocalBusiness',
@@ -44,7 +46,37 @@
 		if (event.key === 'Escape' && menuOpen) closeMenu(true);
 	}
 
-	afterNavigate(() => closeMenu());
+	/** Finds the last menu section that starts above a line a third of the way down the window. */
+	function followSection() {
+		if (page.url.pathname !== '/') {
+			section = '';
+			return;
+		}
+		const atEnd = window.scrollY + window.innerHeight >= document.body.scrollHeight - 2;
+		const line = atEnd ? window.innerHeight : window.innerHeight / 3;
+		let start = -Infinity;
+		let current = '';
+		for (const route of routes) {
+			const top = document.getElementById(route.section)?.getBoundingClientRect().top;
+			if (top !== undefined && top <= line && top > start) {
+				start = top;
+				current = route.section;
+			}
+		}
+		section = current;
+	}
+
+	function currentLink(route: (typeof routes)[number]) {
+		const path = page.url.pathname;
+		if (path === '/') return section === route.section ? 'location' : undefined;
+		if (path === route.path) return 'page';
+		return path.startsWith(`/${route.section}/`) ? 'true' : undefined;
+	}
+
+	afterNavigate(() => {
+		closeMenu();
+		followSection();
+	});
 </script>
 
 <svelte:head>
@@ -65,7 +97,14 @@
 	{/if}
 </svelte:head>
 
-<svelte:window onkeydown={handleKeydown} onresize={() => closeMenu()} />
+<svelte:window
+	onkeydown={handleKeydown}
+	onscroll={followSection}
+	onresize={() => {
+		closeMenu();
+		followSection();
+	}}
+/>
 
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header">
@@ -89,17 +128,11 @@
 			<a
 				class="home-link"
 				href="/"
-				aria-current={page.url.pathname === '/' && !page.url.hash ? 'page' : undefined}>Home</a
+				aria-current={page.url.pathname === '/' && !section ? 'page' : undefined}>Home</a
 			>
 			{#each routes as route}
-				<a
-					href={route.path}
-					aria-current={page.url.pathname + page.url.hash === route.path
-						? 'location'
-						: page.url.pathname === route.path
-							? 'page'
-							: undefined}
-					onclick={() => closeMenu()}>{route.name}</a
+				<a href={route.path} aria-current={currentLink(route)} onclick={() => closeMenu()}
+					>{route.name}</a
 				>
 			{/each}
 			<a class="button button-gold header-cta" href="/site-visit" onclick={() => closeMenu()}>

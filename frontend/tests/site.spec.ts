@@ -172,6 +172,46 @@ test('client names move, pause, and stay readable without movement', async ({ pa
 	}
 });
 
+test('the menu highlights the section on screen', async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto('/');
+	const nav = page.getByRole('navigation', { name: 'Main navigation' });
+	const current = nav.locator('[aria-current]');
+	await expect(current).toHaveText('Home');
+	const sections = { industries: 'Industries', services: 'Services', about: 'About' };
+	const scrollTo = (id: string) =>
+		page.evaluate((id) => {
+			const top = document.getElementById(id)!.getBoundingClientRect().top + window.scrollY;
+			window.scrollTo({ top: top - 100, behavior: 'instant' });
+		}, id);
+	for (const [id, name] of Object.entries(sections)) {
+		await scrollTo(id);
+		await expect(current).toHaveText(name);
+	}
+	await page.evaluate(() =>
+		window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' })
+	);
+	await expect(current).toHaveText('Contact');
+	await scrollTo('industries');
+	await expect(current).toHaveText('Industries');
+
+	await nav.getByRole('link', { name: 'About', exact: true }).click();
+	await expect(current).toHaveText('About');
+	await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+	await expect(current).toHaveText('Home');
+
+	await page.goto('/industries/schools');
+	await expect(current).toHaveText('Industries');
+	await page.goto('/services');
+	await expect(current).toHaveText('Services');
+
+	await page.setViewportSize({ width: 375, height: 812 });
+	await page.goto('/');
+	await scrollTo('about');
+	await page.getByRole('button', { name: 'Open menu' }).click();
+	await expect(current.filter({ visible: true })).toHaveText('About');
+});
+
 test('contact links use the confirmed numbers and never claim delivery', async ({ page }) => {
 	const { contact } = content;
 	await page.goto('/#contact');

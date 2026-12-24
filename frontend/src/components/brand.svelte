@@ -1,5 +1,5 @@
 <script lang="ts">
-	import shield from '$lib/brand/shield.svg';
+	import shield from '$lib/brand/shield-small.svg';
 	import oakshield from '$lib/brand/oakshield.svg';
 	import security from '$lib/brand/security.svg';
 
@@ -7,7 +7,7 @@
 </script>
 
 <a class="brand" class:letters-only={lettersOnly} href="/" aria-label="Oakshield Security home">
-	{#if !lettersOnly}<img class="mark" src={shield} alt="" width="970" height="1142" />{/if}
+	{#if !lettersOnly}<img class="mark" src={shield} alt="" width="1048" height="1207" />{/if}
 	<span>
 		<img src={oakshield} alt="" width="701" height="60" />
 		<img src={security} alt="" width="613" height="60" />
