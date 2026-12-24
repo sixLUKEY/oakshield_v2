@@ -85,17 +85,17 @@
 	li {
 		display: flex;
 		align-items: center;
-		font-size: clamp(1.25rem, 2vw, 1.7rem);
+		font-size: clamp(0.95rem, 1.2vw, 1.1rem);
 		font-weight: 650;
-		letter-spacing: -0.03em;
+		letter-spacing: -0.01em;
 		line-height: 1.4;
 		white-space: nowrap;
 	}
 	li::after {
 		content: '';
-		width: 7px;
-		height: 7px;
-		margin-inline: clamp(24px, 3vw, 44px);
+		width: 5px;
+		height: 5px;
+		margin-inline: clamp(20px, 2.4vw, 34px);
 		background: var(--gold);
 		transform: rotate(45deg);
 	}

@@ -19,9 +19,9 @@
 	<meta property="og:type" content="website" />
 </svelte:head>
 
-<section class="intro dark-section">
+<section class="livery dark-section">
 	<div class="container">
-		<div class="intro-copy">
+		<div class="livery-copy">
 			<h1>{industry.title}</h1>
 			<p>{industry.description}</p>
 			<div class="actions">
@@ -110,24 +110,11 @@
 </section>
 
 <style>
-	.intro {
-		background: var(--black);
-		overflow: hidden;
-	}
-	.intro .container {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		align-items: center;
-		gap: 6%;
-	}
-	.intro-copy {
-		padding-block: clamp(48px, 6vw, 92px);
-	}
 	h1 {
 		font-size: clamp(2.4rem, 4.4vw, 4rem);
 		line-height: 1.06;
 	}
-	.intro p {
+	.livery-copy p {
 		margin-top: 20px;
 		max-width: 520px;
 		color: var(--on-dark);
@@ -138,17 +125,6 @@
 		flex-wrap: wrap;
 		gap: 14px;
 		margin-top: 30px;
-	}
-	/* The slanted edge and gold line repeat the stripe on the vehicle. */
-	.intro img {
-		align-self: stretch;
-		width: calc(100% + (100vw - min(86vw, 1240px)) / 2);
-		max-width: none;
-		height: 100%;
-		min-height: 380px;
-		object-fit: cover;
-		object-position: 0 60%;
-		clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%);
 	}
 	.risks {
 		display: grid;
@@ -230,28 +206,12 @@
 		gap: 16px 48px;
 	}
 	@media (max-width: 900px) {
-		.intro .container,
 		.split,
 		.risks {
 			grid-template-columns: 1fr;
 		}
 		.risks {
 			gap: 28px;
-		}
-		.intro img {
-			order: -1;
-			width: 100vw;
-			height: auto;
-			min-height: 0;
-			aspect-ratio: 1.6;
-			margin-inline: calc(50% - 50vw);
-			clip-path: polygon(0 0, 100% 0, 100% 82%, 0 100%);
-		}
-		.intro .container {
-			gap: 0;
-		}
-		.intro-copy {
-			padding-block: 28px 48px;
 		}
 	}
 </style>
