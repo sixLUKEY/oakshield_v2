@@ -5,7 +5,7 @@ The site is complete locally and waits for the owner. `adapter-auto` remains unt
 ## What still blocks the launch
 
 - The owner approves the wording, then sets `release.contentApproved` to true.
-- The owner confirms the rights to the pictures, then sets `release.imageRightsConfirmed` to true. The hero, guard, event and alarm pictures are AI-generated and are to be replaced with real photographs.
+- The owner confirms the rights to the pictures, then sets `release.imageRightsConfirmed` to true. The hero, guard, event and alarm pictures are free Unsplash photographs, not Oakshield's own staff.
 - A host is chosen, with its adapter and a way back. `https://oakshield.co.za` is set as the address. It currently serves the company's older website, so keep a copy of that before switching.
 - The PSiRA registration number is missing. It does not block the release check, but buyers look for it.
 

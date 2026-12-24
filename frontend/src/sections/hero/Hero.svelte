@@ -16,12 +16,12 @@
 		/>
 		<img
 			src={panorama}
-			srcset={`${panoramaMedium} 1280w, ${panorama} 1923w`}
-			sizes="100vw"
-			width="1923"
-			height="818"
+			srcset={`${panoramaMedium} 1280w, ${panorama} 1920w`}
+			sizes="(max-width: 700px) 100vw, 80vw"
+			width="1920"
+			height="1080"
 			fetchpriority="high"
-			alt="Security officer overlooking Cape Town at sunset"
+			alt="Table Mountain seen across the bay at sunset"
 		/>
 	</picture>
 	<div class="container hero-inner">
@@ -69,17 +69,25 @@
 	picture {
 		z-index: -1;
 	}
+	/* On wide screens the photo fills the right side, so that the mountain stays clear of the text. */
+	@media (min-width: 701px) {
+		picture {
+			left: auto;
+			right: 0;
+			width: 80%;
+		}
+	}
 	img {
 		object-fit: cover;
-		object-position: 64% top;
+		object-position: center 30%;
 	}
 	picture::after {
 		content: '';
 		background: linear-gradient(
 				90deg,
-				rgba(8, 8, 8, 0.92) 0%,
-				rgba(8, 8, 8, 0.68) 31%,
-				transparent 67%
+				var(--black) 0%,
+				rgba(13, 13, 13, 0.72) 26%,
+				transparent 62%
 			),
 			linear-gradient(0deg, rgba(8, 8, 8, 0.68), transparent 26%);
 	}
@@ -151,9 +159,6 @@
 		border-color: currentColor;
 	}
 	@media (min-width: 701px) and (max-width: 1060px) {
-		img {
-			object-position: 58% top;
-		}
 		.hero-inner {
 			min-height: 530px;
 		}
@@ -173,7 +178,7 @@
 			height: clamp(310px, 78vw, 410px);
 		}
 		img {
-			object-position: 50% 22%;
+			object-position: center;
 		}
 		picture::after {
 			background: linear-gradient(transparent 50%, var(--black) 100%);
