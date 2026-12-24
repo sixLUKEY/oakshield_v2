@@ -208,8 +208,13 @@ test('the menu highlights the section on screen', async ({ page }) => {
 	await page.setViewportSize({ width: 375, height: 812 });
 	await page.goto('/');
 	await scrollTo('about');
-	await page.getByRole('button', { name: 'Open menu' }).click();
+	const position = await page.evaluate(() => window.scrollY);
+	// A locator click scrolls the page to centre the sticky button, so click where a visitor would.
+	const toggle = (await page.getByRole('button', { name: 'Open menu' }).boundingBox())!;
+	await page.mouse.click(toggle.x + toggle.width / 2, toggle.y + toggle.height / 2);
+	await expect(page.getByRole('button', { name: 'Close menu' })).toBeVisible();
 	await expect(current.filter({ visible: true })).toHaveText('About');
+	expect(await page.evaluate(() => window.scrollY)).toBe(position);
 });
 
 test('contact links use the confirmed numbers and never claim delivery', async ({ page }) => {
